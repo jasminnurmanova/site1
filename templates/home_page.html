@@ -1,0 +1,274 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> Watch Store — All Products</title>
+
+  <!-- Simple, modern CSS — paste into a separate file if you prefer -->
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#2563eb;
+      --accent-2:#06b6d4;
+      --radius:12px;
+      --shadow: 0 6px 18px rgba(18, 24, 40, 0.06);
+      --card-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, var(--bg), #eef2ff 60%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:26px;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow: var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:18px;
+    }
+    h1{margin:0; font-size:20px;}
+    p.sub{margin:0;color:var(--muted); font-size:14px;}
+
+    .actions{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .search{
+      background:var(--card);
+      border-radius:999px;
+      padding:8px 12px;
+      display:flex;
+      align-items:center;
+      box-shadow: var(--shadow);
+      min-width:220px;
+    }
+    .search input{
+      border:0;
+      outline:0;
+      padding:8px;
+      font-size:14px;
+      background:transparent;
+      width:100%;
+    }
+
+    /* Grid of cards */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height:220px;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(12,18,41,0.08); }
+
+    .thumb{
+      height:140px;
+      border-radius:10px;
+      background:linear-gradient(180deg,#f3f4f6,#fff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+      overflow:hidden;
+    }
+    .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .meta{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .title{
+      font-size:16px;
+      font-weight:600;
+      margin:0;
+    }
+    .price{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      font-weight:700;
+      padding:6px 10px;
+      border-radius:9px;
+      font-size:14px;
+    }
+
+    .info{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:6px;
+    }
+
+    .badges{ display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+    .badge{
+      font-size:12px;
+      color:var(--muted);
+      background:#f8fafc;
+      padding:6px 8px;
+      border-radius:8px;
+      border:1px solid #eef2ff;
+    }
+
+    .btn-row{
+      margin-top:auto;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .btn{
+      padding:8px 12px;
+      border-radius:10px;
+      border:0;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      justify-content:center;
+    }
+    .btn.detail{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(37,99,235,0.12);
+    }
+    .btn.cart{
+      background:var(--accent);
+      color:white;
+    }
+
+    footer{
+      margin-top:28px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    /* responsive tweaks */
+    @media (max-width:640px){
+      body{ padding:18px; }
+      .brand h1{ font-size:18px; }
+      .thumb{ height:120px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SA</div>
+        <div>
+          <h1>Welcome! — Watch Store</h1>
+          <p class="sub">Stylish watches — browse, choose and open detail page</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="search" role="search" aria-label="Search products">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:.6"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input type="search" placeholder="Search products (client-side)" oninput="filterProducts(this.value)" />
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid" id="productsGrid">
+        {% for category in categories %}
+        <article class="card" data-name="{{ product.name|lower }}">
+          <div class="thumb">
+            <!-- If you have images, replace /static/img-placeholder.png with product image -->
+            <img src="{% static 'img/product-placeholder.png' %}" alt="{{ product.name }}" onerror="this.style.opacity=.5" />
+          </div>
+
+          <div class="meta">
+            <div>
+              <h3 class="title">{{ category.name }}</h3>
+              <div class="info">{{ product.category.name }} • {{ product.created_at }}</div>
+            </div>
+            <div class="price">${{ product.price }}</div>
+          </div>
+
+          <div class="info" title="{{ product.desc }}">{{ product.desc|truncatechars:100 }}</div>
+
+          <div class="badges">
+            {% if product.color %}<span class="badge">Color: {{ product.color }}</span>{% endif %}
+            {% if product.material %}<span class="badge">Material: {{ product.material }}</span>{% endif %}
+            {% if product.country %}<span class="badge">Made in: {{ product.country }}</span>{% endif %}
+          </div>
+
+          <div class="btn-row">
+            <a class="btn detail" href="{%url 'products' category.pk%}">View detail</a>
+            <a class="btn cart" href="#">Add to cart</a>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+    </main>
+
+    <footer>
+      Showing <strong>{{ products|length }}</strong> products — built with ❤️.
+    </footer>
+  </div>
+
+  <!-- Light JS for client-side search (optional) -->
+  <script>
+    function filterProducts(q){
+      q = q.trim().toLowerCase();
+      const cards = document.querySelectorAll('#productsGrid .card');
+      cards.forEach(c => {
+        const name = c.dataset.name || '';
+        c.style.display = name.includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
