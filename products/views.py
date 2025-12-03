@@ -15,3 +15,5 @@ def products_func(request,pk):
 def detail_product(request,pk):
     product=Products.objects.filter(pk=pk).first()
     return render(request,'detail.html', {'product':product})
+
+# o'zgarish
